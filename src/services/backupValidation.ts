@@ -13,6 +13,7 @@ import type {
 import { validateObligation } from './obligationService';
 import { COLOR_THEMES } from '@/models/types';
 import { DEFAULT_COLOR_THEME } from '@/theme/palettes';
+import { validateCompletionAmount } from './completionAmount';
 
 function invalid(field: string): never {
   throw new Error(`Invalid backup: check ${field}.`);
@@ -108,6 +109,20 @@ function obligation(value: unknown): Obligation {
 }
 function status(value: unknown): ObligationStatus {
   const item = record(value);
+  const payment = validateCompletionAmount({
+    amount:
+      item.amount === undefined
+        ? undefined
+        : typeof item.amount === 'number'
+          ? item.amount
+          : invalid('completion amount'),
+    currency:
+      item.currency === undefined
+        ? undefined
+        : string(item.currency, 'completion currency', 3),
+  });
+  if (payment.amount !== undefined && item.status !== 'completed')
+    invalid('amount on an incomplete obligation');
   if (
     item.notes !== undefined &&
     (typeof item.notes !== 'string' || item.notes.length > 10000)
@@ -127,6 +142,7 @@ function status(value: unknown): ObligationStatus {
       ? {}
       : { completedAt: date(item.completedAt, 'completion date') }),
     ...(item.notes === undefined ? {} : { notes: item.notes as string }),
+    ...payment,
   };
 }
 function settings(value: unknown): UserSettings {
@@ -174,7 +190,7 @@ export function parseBackup(text: string): {
   const root = record(json);
   if (root.format !== BACKUP_FORMAT)
     throw new Error('This is not an Obligo backup file.');
-  if (root.schemaVersion !== BACKUP_SCHEMA_VERSION)
+  if (root.schemaVersion !== 1 && root.schemaVersion !== BACKUP_SCHEMA_VERSION)
     throw new Error(
       'Unsupported backup version. Update Obligo before restoring this file.',
     );

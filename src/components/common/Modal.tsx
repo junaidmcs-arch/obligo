@@ -5,10 +5,12 @@ export function Modal({
   title,
   children,
   onClose,
+  dismissible = true,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
+  dismissible?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -20,10 +22,22 @@ export function Modal({
     return () => dialog?.close();
   }, []);
   return (
-    <dialog ref={ref} onCancel={onClose} aria-labelledby="modal-title">
+    <dialog
+      ref={ref}
+      onCancel={(event) => {
+        if (!dismissible) event.preventDefault();
+        else onClose();
+      }}
+      aria-labelledby="modal-title"
+    >
       <div className="modal-heading">
         <h2 id="modal-title">{title}</h2>
-        <Button variant="ghost" aria-label="Close dialog" onClick={onClose}>
+        <Button
+          variant="ghost"
+          aria-label="Close dialog"
+          onClick={onClose}
+          disabled={!dismissible}
+        >
           <X size={20} />
         </Button>
       </div>

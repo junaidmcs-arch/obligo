@@ -1,10 +1,10 @@
-# Obligo · 0.1.3
+# Obligo · 0.1.4
 
 **What needs my attention today?** A private, offline-first personal obligation tracker by Validacore. This is a standalone client application: no backend, accounts, analytics, push notifications, or cloud synchronization. The Android APK checks public GitHub Releases at startup for available updates; it never includes obligation data.
 
 ## Android APK distribution
 
-Signed APK packaging and startup update notices are available. See [Android release instructions](docs/ANDROID-RELEASE.md) for the build command, release asset names, signing-key backup, GitHub publishing steps, and Android/iPhone limitations. The latest APK is `artifacts/obligo-0.1.3.apk`. See [0.1.3 release notes](docs/RELEASE-0.1.3.md). Keep `.signing/` private and backed up so future releases can update existing installations.
+Signed APK packaging and startup update notices are available. See [Android release instructions](docs/ANDROID-RELEASE.md) for the build command, release asset names, signing-key backup, GitHub publishing steps, and Android/iPhone limitations. The latest APK is `artifacts/obligo-0.1.4.apk`. See [0.1.4 release notes](docs/RELEASE-0.1.4.md). Keep `.signing/` private and backed up so future releases can update existing installations.
 
 ## Run locally
 
@@ -41,6 +41,7 @@ pnpm format:check
 - Monthly completion and undo, prominent ValidaCore.tech branding, and corrected first due dates.
 - JSON Backup & Restore with file preview, confirmation, validation, atomic replacement, and Android file saving. See [backup instructions](docs/BACKUP-RESTORE.md).
 - Six colour palettes with independent light/dark/system mode, saved offline and included in backups. See [colour themes](docs/THEMES.md).
+- Current-month completion progress, optional signed amounts on completion, and monthly income/expense reports with separate currency totals. See [monthly reports](docs/MONTHLY-REPORTS.md).
 
 ## Dependencies
 
@@ -64,6 +65,7 @@ src/
     categories/         Category management
     dashboard/          Summary and date projections UI
     obligations/        Form, cards, filtering, archive/restore
+    reports/            Monthly income and expense cards
     settings/           Theme, installation, privacy information
   hooks/useObligo.ts     Reactive reads, date refresh, system theme
   lib/utils.ts          Class composition and error messages
@@ -88,7 +90,8 @@ UI components do not write directly to IndexedDB. Services validate and transact
 - Due days 29–31 clamp to the month's final day, including leap years. Dates use local calendar arithmetic, not UTC or elapsed milliseconds.
 - “Due this week” means today plus the next six days, using each active obligation's next occurrence. “Upcoming” includes today, skips completed months, and rolls passed dates to next month.
 - The attention list shows pending eligible monthly dates, ordered overdue, today, then upcoming. New obligations start this month if their due date has not passed; otherwise next month. The optional startMonth field persists that first eligible month. Legacy records derive it from createdAt without a destructive migration. Completed months are excluded; missed months are not accumulated as historical arrears.
-- Total includes archived records; all other KPIs exclude them. A category referenced by active **or archived** obligations cannot be deleted. Category checks and writes are transactional to avoid dangling references.
+- Total includes archived records; active/high-priority/weekly KPIs exclude them. Monthly progress counts active obligations eligible this month plus completed obligations later archived, excluding future starts and archived pending work. A category referenced by active **or archived** obligations cannot be deleted. Category checks and writes are transactional to avoid dangling references.
+- Optional status `amount` and `currency` store actual amounts independently of the recurring estimate. Positive means expense; negative means income. Reports group by the obligation's year/month and currency, preserve archived completions, and exclude blank amounts. Undo clears the amount. Existing records need no database migration; backups now export schema 2 while accepting legacy schema 1.
 - `createdAt` is preserved on edits; `updatedAt` changes on edits, archive, and restore. Stable IDs and the service boundary prepare future synchronization, but conflict resolution and tombstones must be designed before enabling sync.
 
 ## Offline and installation

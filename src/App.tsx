@@ -8,11 +8,15 @@ import { CategoriesPage } from '@/features/categories/CategoriesPage';
 import { ObligationsPage } from '@/features/obligations/ObligationsPage';
 import { ObligationForm } from '@/features/obligations/ObligationForm';
 import { SettingsPage } from '@/features/settings/SettingsPage';
+import { ReportsPage } from '@/features/reports/ReportsPage';
 import { Modal } from '@/components/common/Modal';
 import { Button } from '@/components/ui/button';
 function currentPage(): Page {
   const page = location.hash.slice(1);
-  return page === 'obligations' || page === 'categories' || page === 'settings'
+  return page === 'obligations' ||
+    page === 'categories' ||
+    page === 'settings' ||
+    page === 'reports'
     ? page
     : 'dashboard';
 }
@@ -55,7 +59,10 @@ export default function App() {
             <ObligationsPage {...data} onAdd={add} onEdit={setEditing} />
           )}{' '}
           {page === 'categories' && <CategoriesPage {...data} />}{' '}
-          {page === 'settings' && <SettingsPage settings={data.settings} />}{' '}
+          {page === 'reports' && <ReportsPage statuses={data.statuses} />}
+          {page === 'settings' && (
+            <SettingsPage settings={data.settings} />
+          )}{' '}
           {editing && (
             <ObligationForm
               categories={data.categories}

@@ -314,6 +314,113 @@ main {
 .page-title .muted {
   margin-top: 9px;
 }
+.monthly-progress {
+  padding: 22px;
+  margin-bottom: 25px;
+}
+.monthly-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.monthly-progress-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.monthly-progress-heading > strong {
+  font-size: clamp(22px, 4vw, 32px);
+  white-space: nowrap;
+}
+.monthly-progress progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  margin: 18px 0 12px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--soft);
+  accent-color: var(--primary);
+}
+.monthly-progress progress::-webkit-progress-bar {
+  background: var(--soft);
+}
+.monthly-progress progress::-webkit-progress-value {
+  background: var(--primary);
+}
+.monthly-progress progress::-moz-progress-bar {
+  background: var(--primary);
+}
+.monthly-progress > p,
+.report-intro {
+  font-size: 12px;
+}
+.report-intro {
+  padding: 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.report-intro svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.report-year {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 20px;
+}
+.report-card {
+  padding: 22px;
+  min-width: 0;
+}
+.report-card .section-heading {
+  flex-wrap: wrap;
+  padding: 0;
+  margin-bottom: 18px;
+}
+.currency-totals {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+.report-amounts {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0 0;
+}
+.report-amounts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.report-amounts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-amounts dd {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.report-card .field-note,
+.completion-control .field-note {
+  margin-top: 4px;
+}
+.amount-direction {
+  width: fit-content;
+}
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

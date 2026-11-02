@@ -14,6 +14,7 @@ import { dashboardSummary } from '@/services/dashboardService';
 import { useToday } from '@/hooks/useObligo';
 import { AttentionList } from './AttentionList';
 import { Button } from '@/components/ui/button';
+import { MonthlyProgress } from './MonthlyProgress';
 export function DashboardPage({
   obligations,
   categories,
@@ -89,6 +90,11 @@ export function DashboardPage({
           </article>
         ))}
       </div>
+      <MonthlyProgress
+        completed={summary.completedThisMonth}
+        total={summary.monthlyTotal}
+        date={today}
+      />
       {!summary.total && (
         <section className="welcome">
           <div className="welcome-art">

@@ -93,7 +93,7 @@ describe('JSON backup storage', () => {
 describe('backup validation', () => {
   it.each([
     ['format', { format: 'other-app' }],
-    ['version', { schemaVersion: 2 }],
+    ['version', { schemaVersion: 3 }],
     ['date', { exportedAt: '2026-02-30T00:00:00.000Z' }],
     ['missing data', { data: null }],
   ])('rejects %s', (_name, fields) => {

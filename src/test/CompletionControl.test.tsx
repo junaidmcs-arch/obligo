@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { CompletionControl } from '@/features/obligations/CompletionControl';
 import { statusService } from '@/services/statusService';
 import type { Obligation } from '@/models/types';
@@ -16,6 +16,14 @@ const obligation: Obligation = {
   updatedAt: date,
 };
 afterEach(() => vi.restoreAllMocks());
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute('open', '');
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open');
+  };
+});
 it('labels the completion month, persists the action, and allows undo', async () => {
   const save = vi.spyOn(statusService, 'setCompleted').mockResolvedValue();
   const view = render(
@@ -26,7 +34,11 @@ it('labels the completion month, persists the action, and allows undo', async ()
       name: 'Mark completed for Internet, November 2026',
     }),
   );
-  await waitFor(() => expect(save).toHaveBeenCalledWith('test', date, true));
+  expect(save).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Save completion' }));
+  await waitFor(() =>
+    expect(save).toHaveBeenCalledWith('test', date, true, expect.any(Date), {}),
+  );
   view.rerender(
     <CompletionControl
       obligation={obligation}

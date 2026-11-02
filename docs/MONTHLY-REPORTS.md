@@ -1,0 +1,44 @@
+# Monthly progress and reports
+
+Overview shows completed obligations out of those eligible for the current local
+calendar month. Future starts and archived pending obligations are excluded.
+Completions made this month for this month's obligations remain counted if the
+obligation is subsequently archived. The progress calculation resets each month.
+
+## Complete with an optional amount
+
+Click Complete on Overview or Obligations. The dialog starts with a blank amount:
+the recurring obligation's estimate is never treated as an actual payment.
+
+- Positive numbers, such as `2500` or `+2500`, record an expense.
+- Negative numbers, such as `-5000`, record income.
+- Zero records no income or expense. Blank still completes the obligation.
+- Expense/Income buttons let mobile users change the sign without a minus key.
+- Enter a three-letter currency code when recording an amount. The dialog uses
+  the obligation's currency, or PKR by default; it can be changed before saving.
+- Amounts support two decimal places, from -99,999,999.99 to 99,999,999.99.
+
+Cancel does not write anything. Storage errors keep the dialog and entered values
+available for retry. Duplicate completion requests do not overwrite saved amounts.
+Undo removes the completion and its amount from the report; complete again to
+correct an amount for the currently eligible occurrence.
+
+## Read reports
+
+Open Reports in the navigation. Month cards show expense and income totals for
+each currency, newest first. Use Year to view older periods. Values for income
+are displayed as positive totals even though income is entered with a minus sign.
+
+Reports use the obligation's year/month, not the date the Complete button was
+pressed. Completing December early in November appears under December. Currencies
+are never converted or combined. Months with completions but no amounts explain
+that no amounts were recorded; these are not inferred from estimates.
+
+Archived obligations keep their completed history. Changing a recurring estimate
+or currency does not change previous completion amounts. Reports update after
+completion, undo, or backup restore and work offline.
+
+Settings → Backup & restore includes the amounts in schema 2 JSON backups.
+Older schema 1 backups still restore. Update all devices to 0.1.4 or later before
+restoring a new backup. This adds local tracking only: no payments are processed,
+and no banking integration, analytics, or cloud synchronization is introduced.

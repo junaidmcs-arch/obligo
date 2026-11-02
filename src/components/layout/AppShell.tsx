@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   CircleCheck,
+  ChartNoAxesCombined,
   FolderOpen,
   LayoutDashboard,
   ListTodo,
@@ -11,11 +12,13 @@ import {
 import { Capacitor } from '@capacitor/core';
 import { NativeUpdateNotice } from '@/components/common/NativeUpdateNotice';
 import { WebUpdateNotice } from '@/components/common/WebUpdateNotice';
-export type Page = 'dashboard' | 'obligations' | 'categories' | 'settings';
+export type Page =
+  'dashboard' | 'obligations' | 'categories' | 'reports' | 'settings';
 const navigation = [
   { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
   { id: 'obligations', label: 'Obligations', icon: ListTodo },
   { id: 'categories', label: 'Categories', icon: FolderOpen },
+  { id: 'reports', label: 'Reports', icon: ChartNoAxesCombined },
   { id: 'settings', label: 'Settings', icon: Settings },
 ] as const;
 export function AppShell({

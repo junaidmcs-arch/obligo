@@ -41,7 +41,11 @@ export interface ObligationStatus {
   status: Status;
   completedAt?: Date;
   notes?: string;
+  /** Actual amount for this occurrence: positive expense, negative income. */
+  amount?: number;
+  currency?: string;
 }
+export type CompletionAmount = Pick<ObligationStatus, 'amount' | 'currency'>;
 export interface UserSettings {
   id: 'default';
   theme: 'light' | 'dark' | 'system';
