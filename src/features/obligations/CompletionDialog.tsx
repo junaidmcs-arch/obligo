@@ -16,7 +16,9 @@ export function CompletionDialog({
   date: Date;
   onClose: () => void;
 }) {
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState(() =>
+    obligation.amount === undefined ? '' : String(obligation.amount),
+  );
   const [currency, setCurrency] = useState(obligation.currency ?? 'PKR');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -51,7 +53,8 @@ export function CompletionDialog({
         <strong>{obligation.title}</strong> · {format(date, 'MMMM yyyy')}
       </p>
       <p className="muted">
-        Record the actual amount for this month, or leave it blank.
+        Review the amount for this month. You can change it or clear it to
+        complete without an amount.
       </p>
       <form className="form-stack" onSubmit={submit}>
         <label>

@@ -36,16 +36,60 @@ beforeAll(() => {
 });
 afterEach(() => vi.restoreAllMocks());
 
-it('cancels without writing and does not automatically record the obligation estimate', () => {
+it('prefills the saved amount and cancels without recording it', () => {
   const save = vi.spyOn(statusService, 'setCompleted').mockResolvedValue();
   const close = vi.fn();
   render(
     <CompletionDialog obligation={obligation} date={date} onClose={close} />,
   );
-  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('');
+  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('3000');
+  expect(screen.getByLabelText('Currency')).toHaveValue('PKR');
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
   expect(close).toHaveBeenCalledOnce();
   expect(save).not.toHaveBeenCalled();
+});
+
+it.each([3000, 0, undefined])(
+  'saves the prefilled amount %s only on confirmation',
+  async (amount) => {
+    const save = vi.spyOn(statusService, 'setCompleted').mockResolvedValue();
+    const close = vi.fn();
+    render(
+      <CompletionDialog
+        obligation={{ ...obligation, amount }}
+        date={date}
+        onClose={close}
+      />,
+    );
+    expect(screen.getByLabelText('Amount (optional)')).toHaveValue(
+      amount === undefined ? '' : String(amount),
+    );
+    expect(save).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Save completion' }));
+    await waitFor(() => expect(close).toHaveBeenCalledOnce());
+    expect(save).toHaveBeenCalledWith(
+      'test',
+      date,
+      true,
+      expect.any(Date),
+      amount === undefined ? {} : { amount, currency: 'PKR' },
+    );
+  },
+);
+
+it('allows clearing a prefilled amount without changing the recurring obligation', async () => {
+  const save = vi.spyOn(statusService, 'setCompleted').mockResolvedValue();
+  const close = vi.fn();
+  render(
+    <CompletionDialog obligation={obligation} date={date} onClose={close} />,
+  );
+  fireEvent.change(screen.getByLabelText('Amount (optional)'), {
+    target: { value: '' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save completion' }));
+  await waitFor(() => expect(close).toHaveBeenCalledOnce());
+  expect(save).toHaveBeenCalledWith('test', date, true, expect.any(Date), {});
+  expect(obligation.amount).toBe(3000);
 });
 
 it.each([

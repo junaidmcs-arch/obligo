@@ -7,8 +7,10 @@ obligation is subsequently archived. The progress calculation resets each month.
 
 ## Complete with an optional amount
 
-Click Complete on Overview or Obligations. The dialog starts with a blank amount:
-the recurring obligation's estimate is never treated as an actual payment.
+Click Complete on Overview or Obligations. The dialog prefills the obligation's
+saved amount, if one is set (including zero). Review it, change it, or clear it
+before saving. If no amount is set, the field stays blank. Nothing is recorded
+until you choose Save completion; edits here do not change the recurring amount.
 
 - Positive numbers, such as `2500` or `+2500`, record an expense.
 - Negative numbers, such as `-5000`, record income.
