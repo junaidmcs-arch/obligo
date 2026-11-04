@@ -42,9 +42,9 @@ export function ObligationCard({
           completion.amount !== undefined ? (
             <strong>
               {completion.amount < 0
-                ? 'Income'
+                ? 'Expense'
                 : completion.amount > 0
-                  ? 'Expense'
+                  ? 'Income'
                   : 'No income or expense'}
               {' · '}
               {formatAmount(

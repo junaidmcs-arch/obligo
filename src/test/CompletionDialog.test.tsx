@@ -42,7 +42,7 @@ it('prefills the saved amount and cancels without recording it', () => {
   render(
     <CompletionDialog obligation={obligation} date={date} onClose={close} />,
   );
-  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('3000');
+  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('-3000');
   expect(screen.getByLabelText('Currency')).toHaveValue('PKR');
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
   expect(close).toHaveBeenCalledOnce();
@@ -62,7 +62,7 @@ it.each([3000, 0, undefined])(
       />,
     );
     expect(screen.getByLabelText('Amount (optional)')).toHaveValue(
-      amount === undefined ? '' : String(amount),
+      amount === undefined ? '' : String(-amount),
     );
     expect(save).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Save completion' }));
@@ -72,7 +72,9 @@ it.each([3000, 0, undefined])(
       date,
       true,
       expect.any(Date),
-      amount === undefined ? {} : { amount, currency: 'PKR' },
+      amount === undefined
+        ? {}
+        : { amount: amount === 0 ? 0 : -amount, currency: 'PKR' },
     );
   },
 );
@@ -125,14 +127,14 @@ it('allows income on mobile without typing a minus, preserves failed input, and 
   fireEvent.change(screen.getByLabelText('Amount (optional)'), {
     target: { value: '500' },
   });
-  fireEvent.click(screen.getByRole('button', { name: '− Income' }));
-  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('-500');
+  fireEvent.click(screen.getByRole('button', { name: '+ Income' }));
+  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('500');
   fireEvent.click(screen.getByRole('button', { name: 'Save completion' }));
   expect(await screen.findByRole('alert')).toHaveTextContent(
     'Storage is full.',
   );
   expect(close).not.toHaveBeenCalled();
-  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('-500');
+  expect(screen.getByLabelText('Amount (optional)')).toHaveValue('500');
   fireEvent.click(screen.getByRole('button', { name: 'Save completion' }));
   await waitFor(() => expect(close).toHaveBeenCalledOnce());
   expect(save).toHaveBeenCalledTimes(2);

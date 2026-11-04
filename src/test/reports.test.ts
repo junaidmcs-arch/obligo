@@ -85,8 +85,8 @@ it('groups by occurrence month, separates currencies and signs, and excludes inc
     completed: 6,
     withoutAmount: 1,
     totals: [
-      { currency: 'PKR', expenseCents: 30, incomeCents: 2025 },
-      { currency: 'USD', expenseCents: 300, incomeCents: 0 },
+      { currency: 'PKR', expenseCents: 2025, incomeCents: 30 },
+      { currency: 'USD', expenseCents: 0, incomeCents: 300 },
     ],
   });
 });
@@ -112,7 +112,7 @@ it('persists signed amounts, protects against duplicate completion, preserves hi
   const records = await db.statuses.toArray();
   expect(records).toHaveLength(1);
   expect(records[0]).toMatchObject({ amount: -500.25, currency: 'PKR' });
-  expect(monthlyReports(records)[0].totals[0].incomeCents).toBe(50025);
+  expect(monthlyReports(records)[0].totals[0].expenseCents).toBe(50025);
   await db.obligations.update(obligation.id, { isActive: true });
   await statusService.setCompleted(obligation.id, now, false, now);
   expect((await db.statuses.toArray())[0].amount).toBeUndefined();
@@ -148,7 +148,7 @@ it('supports blank, zero and explicit signs', () => {
   expect(() => parseCompletionAmount('1', '')).toThrow('currency');
 });
 
-it('round trips recorded amounts in schema 2 and still imports schema 1 without guessing spending', async () => {
+it('round trips recorded amounts in schema 3 and still imports schema 1 without guessing spending', async () => {
   await backupService.restore(JSON.stringify(backupFixture()));
   expect(monthlyReports(await db.statuses.toArray())[0]).toMatchObject({
     withoutAmount: 1,
@@ -156,7 +156,7 @@ it('round trips recorded amounts in schema 2 and still imports schema 1 without 
   });
   await db.statuses.update('paid', { amount: -700.25, currency: 'PKR' });
   const exported = await backupService.create();
-  expect(JSON.parse(exported.text).schemaVersion).toBe(2);
+  expect(JSON.parse(exported.text).schemaVersion).toBe(3);
   await db.statuses.clear();
   await backupService.restore(exported.text);
   expect(await db.statuses.get('paid')).toMatchObject({

@@ -6,7 +6,7 @@ import type {
 } from './types';
 
 export const BACKUP_FORMAT = 'obligo-backup';
-export const BACKUP_SCHEMA_VERSION = 2;
+export const BACKUP_SCHEMA_VERSION = 3;
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 
 export interface BackupData {

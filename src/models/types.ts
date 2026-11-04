@@ -41,7 +41,7 @@ export interface ObligationStatus {
   status: Status;
   completedAt?: Date;
   notes?: string;
-  /** Actual amount for this occurrence: positive expense, negative income. */
+  /** Actual amount for this occurrence: negative expense, positive income. */
   amount?: number;
   currency?: string;
 }

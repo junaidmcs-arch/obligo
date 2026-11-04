@@ -17,13 +17,13 @@ export function CompletionDialog({
   onClose: () => void;
 }) {
   const [amount, setAmount] = useState(() =>
-    obligation.amount === undefined ? '' : String(obligation.amount),
+    obligation.amount === undefined ? '' : String(-obligation.amount),
   );
   const [currency, setCurrency] = useState(obligation.currency ?? 'PKR');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const saving = useRef(false);
-  const income = amount.trim().startsWith('-');
+  const income = Boolean(amount.trim()) && !amount.trim().startsWith('-');
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (saving.current) return;
@@ -78,22 +78,22 @@ export function CompletionDialog({
             disabled={busy}
             aria-pressed={!income}
             className={!income ? 'selected' : ''}
-            onClick={() => setAmount(amount.trim().replace(/^[+-]/, ''))}
+            onClick={() => setAmount(`-${amount.trim().replace(/^[+-]/, '')}`)}
           >
-            + Expense
+            − Expense
           </button>
           <button
             type="button"
             disabled={busy}
             aria-pressed={income}
             className={income ? 'selected' : ''}
-            onClick={() => setAmount(`-${amount.trim().replace(/^[+-]/, '')}`)}
+            onClick={() => setAmount(amount.trim().replace(/^[+-]/, ''))}
           >
-            − Income
+            + Income
           </button>
         </div>
         <p id="amount-help" className="field-note">
-          Positive (+) = expense. Negative (−) = income. Zero records no income
+          Negative (−) = expense. Positive (+) = income. Zero records no income
           or expense. Use the buttons if your keyboard has no minus key.
         </p>
         <label>

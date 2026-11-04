@@ -12,8 +12,8 @@ saved amount, if one is set (including zero). Review it, change it, or clear it
 before saving. If no amount is set, the field stays blank. Nothing is recorded
 until you choose Save completion; edits here do not change the recurring amount.
 
-- Positive numbers, such as `2500` or `+2500`, record an expense.
-- Negative numbers, such as `-5000`, record income.
+- Positive numbers, such as `2500` or `+2500`, record income.
+- Negative numbers, such as `-5000`, record an expense.
 - Zero records no income or expense. Blank still completes the obligation.
 - Expense/Income buttons let mobile users change the sign without a minus key.
 - Enter a three-letter currency code when recording an amount. The dialog uses
@@ -34,7 +34,7 @@ the recurring amount itself is unchanged.
 
 Open Reports in the navigation. Month cards show expense and income totals for
 each currency, newest first. Use Year to view older periods. Values for income
-are displayed as positive totals even though income is entered with a minus sign.
+are displayed as positive totals even though income is entered with a plus sign.
 
 Reports use the obligation's year/month, not the date the Complete button was
 pressed. Completing December early in November appears under December. Currencies
@@ -45,7 +45,10 @@ Archived obligations keep their completed history. Changing a recurring estimate
 or currency does not change previous completion amounts. Reports update after
 completion, undo, or backup restore and work offline.
 
-Settings → Backup & restore includes the amounts in schema 2 JSON backups.
-Older schema 1 backups still restore. Update all devices to 0.1.4 or later before
+Settings → Backup & restore includes the amounts in schema 3 JSON backups.
+Older schema 1 and 2 backups still restore. Update all devices to 0.1.7 or later before
 restoring a new backup. This adds local tracking only: no payments are processed,
 and no banking integration, analytics, or cloud synchronization is introduced.
+
+Saved recurring amounts prefill as negative expenses. Select + Income for income.
+Existing recorded amounts are migrated to the new sign convention without changing report meaning.

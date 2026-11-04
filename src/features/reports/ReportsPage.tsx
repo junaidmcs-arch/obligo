@@ -31,7 +31,7 @@ export function ReportsPage({ statuses }: { statuses: ObligationStatus[] }) {
         <ChartNoAxesCombined size={24} aria-hidden="true" />
         <p>
           Amounts are grouped by the obligation’s month, even when completed
-          early. Positive amounts are expenses; negative amounts are income.
+          early. Negative amounts are expenses; positive amounts are income.
           Currencies are shown separately, without conversion.
         </p>
       </div>

@@ -190,7 +190,11 @@ export function parseBackup(text: string): {
   const root = record(json);
   if (root.format !== BACKUP_FORMAT)
     throw new Error('This is not an Obligo backup file.');
-  if (root.schemaVersion !== 1 && root.schemaVersion !== BACKUP_SCHEMA_VERSION)
+  if (
+    root.schemaVersion !== 1 &&
+    root.schemaVersion !== 2 &&
+    root.schemaVersion !== BACKUP_SCHEMA_VERSION
+  )
     throw new Error(
       'Unsupported backup version. Update Obligo before restoring this file.',
     );
@@ -200,7 +204,13 @@ export function parseBackup(text: string): {
   const data: BackupData = {
     categories: list(item.categories, category),
     obligations: list(item.obligations, obligation),
-    statuses: list(item.statuses, status),
+    statuses: list(item.statuses, status).map((record) =>
+      root.schemaVersion !== BACKUP_SCHEMA_VERSION &&
+      record.amount !== undefined &&
+      record.amount !== 0
+        ? { ...record, amount: -record.amount }
+        : record,
+    ),
     settings: settings(item.settings),
   };
   const categories = unique(

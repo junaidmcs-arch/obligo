@@ -1,10 +1,10 @@
-# Obligo · 0.1.6
+# Obligo · 0.1.7
 
 **What needs my attention today?** A private, offline-first personal obligation tracker by Validacore. This is a standalone client application: no backend, accounts, analytics, push notifications, or cloud synchronization. The Android APK checks public GitHub Releases at startup for available updates; it never includes obligation data.
 
 ## Android APK distribution
 
-Signed APK packaging and startup update notices are available. See [Android release instructions](docs/ANDROID-RELEASE.md) for the build command, release asset names, signing-key backup, GitHub publishing steps, and Android/iPhone limitations. The latest APK is `artifacts/obligo-0.1.6.apk`. See [0.1.6 release notes](docs/RELEASE-0.1.6.md). Keep `.signing/` private and backed up so future releases can update existing installations.
+Signed APK packaging and startup update notices are available. See [Android release instructions](docs/ANDROID-RELEASE.md) for the build command, release asset names, signing-key backup, GitHub publishing steps, and Android/iPhone limitations. The latest APK is `artifacts/obligo-0.1.7.apk`. See [0.1.7 release notes](docs/RELEASE-0.1.7.md). Keep `.signing/` private and backed up so future releases can update existing installations.
 
 ## Run locally
 
@@ -82,7 +82,7 @@ UI components do not write directly to IndexedDB. Services validate and transact
 
 ## Data model decisions
 
-- Database: `ObligoDB`, schema version 1. Future migrations should add a new `version(...).stores(...).upgrade(...)` declaration without changing the existing version.
+- Database: `ObligoDB`, schema version 2. Future migrations should add a new `version(...).stores(...).upgrade(...)` declaration without changing the existing version.
 - Category, obligation, and status IDs are UUIDs. Settings retain the requested `id: 'default'` singleton exception.
 - `isActive` remains a boolean but is deliberately **not indexed**: booleans are not valid IndexedDB keys. Active filtering runs on the local collection.
 - Monthly statuses have a unique compound index `&[obligationId+year+month]`; month is intended to be 1–12. Completion and undo now write one record per monthly occurrence. Completion does not archive the recurring obligation.
@@ -91,7 +91,7 @@ UI components do not write directly to IndexedDB. Services validate and transact
 - “Due this week” means today plus the next six days, using each active obligation's next occurrence. “Upcoming” includes today, skips completed months, and rolls passed dates to next month.
 - The attention list shows pending eligible monthly dates, ordered overdue, today, then upcoming. New obligations start this month if their due date has not passed; otherwise next month. The optional startMonth field persists that first eligible month. Legacy records derive it from createdAt without a destructive migration. Completed months are excluded; missed months are not accumulated as historical arrears.
 - Total includes archived records; active/high-priority/weekly KPIs exclude them. Monthly progress counts active obligations eligible this month plus completed obligations later archived, excluding future starts and archived pending work. A category referenced by active **or archived** obligations cannot be deleted. Category checks and writes are transactional to avoid dangling references.
-- Optional status `amount` and `currency` store actual amounts independently of the recurring estimate. Positive means expense; negative means income. Reports group by the obligation's year/month and currency, preserve archived completions, and exclude blank amounts. Undo clears the amount. Existing records need no database migration; backups now export schema 2 while accepting legacy schema 1.
+- Optional status `amount` and `currency` store actual amounts independently of the recurring estimate. Negative means expense; positive means income. Reports group by the obligation's year/month and currency, preserve archived completions, and exclude blank amounts. Undo clears the amount. Database version 2 reverses legacy recorded signs; backups export schema 3 and convert legacy schemas 1 and 2.
 - `createdAt` is preserved on edits; `updatedAt` changes on edits, archive, and restore. Stable IDs and the service boundary prepare future synchronization, but conflict resolution and tombstones must be designed before enabling sync.
 
 ## Offline and installation

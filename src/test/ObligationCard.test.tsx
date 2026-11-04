@@ -23,7 +23,7 @@ const completion: ObligationStatus = {
   year: 2026,
   month: 11,
   status: 'completed',
-  amount: 43250,
+  amount: -43250,
   currency: 'PKR',
 };
 
@@ -53,7 +53,7 @@ it('replaces the default with this month’s actual amount, and restores the def
 });
 
 it.each([
-  [-500, 'Income · PKR 500.00'],
+  [500, 'Income · PKR 500.00'],
   [0, 'No income or expense · PKR 0.00'],
   [undefined, 'No amount recorded for this month'],
 ] as const)(

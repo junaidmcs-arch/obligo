@@ -34,7 +34,7 @@ automatically, including the restored theme.
 
 ## Format and limits
 
-- Envelope: `format: "obligo-backup"`, `schemaVersion: 2`, `appVersion`,
+- Envelope: `format: "obligo-backup"`, `schemaVersion: 3`, `appVersion`,
   `exportedAt` (ISO UTC), and `data`.
 - Data: `categories`, `obligations`, and `statuses` arrays; a single `settings`
   object with ID `default`.
@@ -57,8 +57,11 @@ Native export uses a small Capacitor bridge to Android's ACTION_CREATE_DOCUMENT.
 It needs no broad storage permission. Web export uses a JSON Blob download and
 an optional Web Share API path; preparation is separate from the save/share
 gesture to retain Safari's user activation. Restore uses the normal file input.
-No database migration or dependency change is required.
+Version 0.1.7 uses a transactional database migration to reverse existing recorded
+amount signs. No dependency change is required.
 
 Before publishing, verify Save/Cancel/Restore with real Android and iPhone Files
 pickers, including offline use. If Android restarts while the save picker is open,
 prepare and save the backup again; the original database remains intact.
+
+Version 0.1.7 exports schema 3: negative expense, positive income. Imports of schemas 1 and 2 reverse recorded signs to preserve their original meaning.

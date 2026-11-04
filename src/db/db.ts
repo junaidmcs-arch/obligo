@@ -19,6 +19,17 @@ export class ObligoDatabase extends Dexie {
       statuses: 'id,obligationId,&[obligationId+year+month],status',
       settings: 'id',
     });
+    this.version(2)
+      .stores({})
+      .upgrade(async (transaction) => {
+        await transaction
+          .table<ObligationStatus, string>('statuses')
+          .toCollection()
+          .modify((record) => {
+            if (record.amount !== undefined && record.amount !== 0)
+              record.amount = -record.amount;
+          });
+      });
   }
 }
 export const db = new ObligoDatabase();

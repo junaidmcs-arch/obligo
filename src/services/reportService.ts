@@ -43,8 +43,8 @@ export function monthlyReports(statuses: ObligationStatus[]): MonthlyReport[] {
     }
     // Sum integer minor units so decimals such as 0.1 + 0.2 remain exact.
     const cents = Math.round(status.amount * 100);
-    if (cents > 0) total.expenseCents += cents;
-    if (cents < 0) total.incomeCents -= cents;
+    if (cents < 0) total.expenseCents -= cents;
+    if (cents > 0) total.incomeCents += cents;
   }
   return [...months.entries()]
     .sort(([a], [b]) => b - a)
