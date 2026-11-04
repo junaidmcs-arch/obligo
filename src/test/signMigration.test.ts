@@ -8,14 +8,12 @@ it('migrates legacy amounts once and preserves their meaning on reopen', async (
   const name = 'sign-migration-test';
   await Dexie.delete(name);
   const old = new Dexie(name);
-  old
-    .version(1)
-    .stores({
-      categories: 'id,name',
-      obligations: 'id,categoryId,dueDay,priority',
-      statuses: 'id,obligationId,&[obligationId+year+month],status',
-      settings: 'id',
-    });
+  old.version(1).stores({
+    categories: 'id,name',
+    obligations: 'id,categoryId,dueDay,priority',
+    statuses: 'id,obligationId,&[obligationId+year+month],status',
+    settings: 'id',
+  });
   await old
     .table('statuses')
     .bulkAdd([
