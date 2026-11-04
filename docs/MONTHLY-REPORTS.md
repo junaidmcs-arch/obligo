@@ -25,6 +25,11 @@ available for retry. Duplicate completion requests do not overwrite saved amount
 Undo removes the completion and its amount from the report; complete again to
 correct an amount for the currently eligible occurrence.
 
+Completed obligation cards highlight the actual recorded amount for the displayed
+month, replacing the recurring default. If completed without an amount, the card
+says no amount was recorded. Undo or a new pending month shows the default again;
+the recurring amount itself is unchanged.
+
 ## Read reports
 
 Open Reports in the navigation. Month cards show expense and income totals for

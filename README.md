@@ -1,10 +1,10 @@
-# Obligo · 0.1.5
+# Obligo · 0.1.6
 
 **What needs my attention today?** A private, offline-first personal obligation tracker by Validacore. This is a standalone client application: no backend, accounts, analytics, push notifications, or cloud synchronization. The Android APK checks public GitHub Releases at startup for available updates; it never includes obligation data.
 
 ## Android APK distribution
 
-Signed APK packaging and startup update notices are available. See [Android release instructions](docs/ANDROID-RELEASE.md) for the build command, release asset names, signing-key backup, GitHub publishing steps, and Android/iPhone limitations. The latest APK is `artifacts/obligo-0.1.5.apk`. See [0.1.5 release notes](docs/RELEASE-0.1.5.md). Keep `.signing/` private and backed up so future releases can update existing installations.
+Signed APK packaging and startup update notices are available. See [Android release instructions](docs/ANDROID-RELEASE.md) for the build command, release asset names, signing-key backup, GitHub publishing steps, and Android/iPhone limitations. The latest APK is `artifacts/obligo-0.1.6.apk`. See [0.1.6 release notes](docs/RELEASE-0.1.6.md). Keep `.signing/` private and backed up so future releases can update existing installations.
 
 ## Run locally
 

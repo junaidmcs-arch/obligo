@@ -7,7 +7,6 @@ import { statusService } from '@/services/statusService';
 import { Button } from '@/components/ui/button';
 import { errorMessage } from '@/lib/utils';
 import { CompletionDialog } from './CompletionDialog';
-import { formatAmount } from '@/services/completionAmount';
 export function CompletionControl({
   obligation,
   date,
@@ -22,13 +21,6 @@ export function CompletionControl({
   const [dialogDate, setDialogDate] = useState<Date | null>(null);
   const saving = useRef(false);
   const completed = isCompleted(obligation.id, date, statuses);
-  const record = statuses.find(
-    (s) =>
-      s.obligationId === obligation.id &&
-      s.year === date.getFullYear() &&
-      s.month === date.getMonth() + 1 &&
-      s.status === 'completed',
-  );
   async function toggle() {
     if (!completed) {
       setDialogDate(date);
@@ -52,16 +44,6 @@ export function CompletionControl({
       {completed && (
         <span className="completion-label">
           <CircleCheck size={16} /> Completed · {format(date, 'MMM yyyy')}
-        </span>
-      )}
-      {record?.amount !== undefined && (
-        <span className="field-note">
-          {record.amount < 0
-            ? 'Income'
-            : record.amount > 0
-              ? 'Expense'
-              : 'No income or expense'}{' '}
-          · {formatAmount(Math.abs(record.amount), record.currency ?? '')}
         </span>
       )}
       <Button

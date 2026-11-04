@@ -28,18 +28,25 @@ export function currentOccurrence(obligation: Obligation, now: Date): Date {
   );
   return dueDate(obligation, new Date(Math.floor(month / 12), month % 12, 1));
 }
-export function isCompleted(
+export function completedStatus(
   id: string,
   date: Date,
   statuses: ObligationStatus[],
-): boolean {
-  return statuses.some(
+): ObligationStatus | undefined {
+  return statuses.find(
     (s) =>
       s.obligationId === id &&
       s.year === date.getFullYear() &&
       s.month === date.getMonth() + 1 &&
       s.status === 'completed',
   );
+}
+export function isCompleted(
+  id: string,
+  date: Date,
+  statuses: ObligationStatus[],
+): boolean {
+  return completedStatus(id, date, statuses) !== undefined;
 }
 export function nextPendingOccurrence(
   obligation: Obligation,

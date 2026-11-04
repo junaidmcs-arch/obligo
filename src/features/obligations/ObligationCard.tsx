@@ -3,6 +3,8 @@ import type { Category, Obligation, ObligationStatus } from '@/models/types';
 import { format } from 'date-fns';
 import { CompletionControl } from './CompletionControl';
 import { Button } from '@/components/ui/button';
+import { completedStatus } from '@/services/scheduleService';
+import { formatAmount } from '@/services/completionAmount';
 export function ObligationCard({
   obligation: o,
   category,
@@ -18,6 +20,7 @@ export function ObligationCard({
   onEdit: () => void;
   onArchive: () => void;
 }) {
+  const completion = completedStatus(o.id, date, statuses);
   return (
     <article className="panel obligation-card">
       <div className="card-top">
@@ -35,11 +38,30 @@ export function ObligationCard({
         <span>
           <CalendarDays size={16} /> {format(date, 'MMM d, yyyy')} · Monthly
         </span>
-        {o.amount !== undefined && (
-          <strong>
-            {o.currency}{' '}
-            {o.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-          </strong>
+        {completion ? (
+          completion.amount !== undefined ? (
+            <strong>
+              {completion.amount < 0
+                ? 'Income'
+                : completion.amount > 0
+                  ? 'Expense'
+                  : 'No income or expense'}
+              {' · '}
+              {formatAmount(
+                Math.abs(completion.amount),
+                completion.currency ?? '',
+              )}
+            </strong>
+          ) : (
+            <span className="muted">No amount recorded for this month</span>
+          )
+        ) : (
+          o.amount !== undefined && (
+            <strong>
+              {o.currency}{' '}
+              {o.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+            </strong>
+          )
         )}
       </div>
       {o.isActive && (
