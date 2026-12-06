@@ -1,12 +1,20 @@
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ChartNoAxesCombined, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
-import type { ObligationStatus } from '@/models/types';
-import { monthlyReports } from '@/services/reportService';
-import { formatAmount } from '@/services/completionAmount';
+import type { Obligation, ObligationStatus } from '@/models/types';
+import { monthlyReports, type ReportSelection } from '@/services/reportService';
+import { ReportTotalButton } from './ReportTotalButton';
+import { ReportDetailsDialog } from './ReportDetailsDialog';
 
-export function ReportsPage({ statuses }: { statuses: ObligationStatus[] }) {
+export function ReportsPage({
+  statuses,
+  obligations = [],
+}: {
+  statuses: ObligationStatus[];
+  obligations?: Obligation[];
+}) {
   const reports = useMemo(() => monthlyReports(statuses), [statuses]);
+  const [selection, setSelection] = useState<ReportSelection | null>(null);
   const years = [...new Set(reports.map((report) => report.year))];
   const [selectedYear, setSelectedYear] = useState('all');
   const year =
@@ -32,7 +40,8 @@ export function ReportsPage({ statuses }: { statuses: ObligationStatus[] }) {
         <p>
           Amounts are grouped by the obligation’s month, even when completed
           early. Negative amounts are expenses; positive amounts are income.
-          Currencies are shown separately, without conversion.
+          Currencies are shown separately, without conversion. Select a total to
+          see the obligations behind it.
         </p>
       </div>
       {reports.length ? (
@@ -85,10 +94,16 @@ export function ReportsPage({ statuses }: { statuses: ObligationStatus[] }) {
                           <ArrowUpRight size={16} /> Expense
                         </dt>
                         <dd>
-                          {formatAmount(
-                            total.expenseCents / 100,
-                            total.currency,
-                          )}
+                          <ReportTotalButton
+                            selection={{
+                              year: report.year,
+                              month: report.month,
+                              currency: total.currency,
+                              kind: 'expense',
+                            }}
+                            cents={total.expenseCents}
+                            onSelect={setSelection}
+                          />
                         </dd>
                       </div>
                       <div>
@@ -96,10 +111,16 @@ export function ReportsPage({ statuses }: { statuses: ObligationStatus[] }) {
                           <ArrowDownLeft size={16} /> Income
                         </dt>
                         <dd>
-                          {formatAmount(
-                            total.incomeCents / 100,
-                            total.currency,
-                          )}
+                          <ReportTotalButton
+                            selection={{
+                              year: report.year,
+                              month: report.month,
+                              currency: total.currency,
+                              kind: 'income',
+                            }}
+                            cents={total.incomeCents}
+                            onSelect={setSelection}
+                          />
                         </dd>
                       </div>
                     </dl>
@@ -137,6 +158,14 @@ export function ReportsPage({ statuses }: { statuses: ObligationStatus[] }) {
             monthly income and expenses.
           </p>
         </section>
+      )}
+      {selection && (
+        <ReportDetailsDialog
+          selection={selection}
+          statuses={statuses}
+          obligations={obligations}
+          onClose={() => setSelection(null)}
+        />
       )}
     </>
   );

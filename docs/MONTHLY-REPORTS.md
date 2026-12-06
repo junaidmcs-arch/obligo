@@ -41,9 +41,34 @@ pressed. Completing December early in November appears under December. Currencie
 are never converted or combined. Months with completions but no amounts explain
 that no amounts were recorded; these are not inferred from estimates.
 
+Click an expense or income total to see the obligations contributing to it.
+Details use the same month and currency as the selected total and include archived
+obligations. Each row shows its recorded signed amount; the total reconciles to
+the summary. Zero and blank amounts do not count as expenses or income.
+
+## Review history and correct last month
+
+Open History in the navigation to see completed obligations by month, newest first.
+Filter by Month or Obligation to compare recorded amounts over time. Archived
+obligations remain visible; blank amounts are shown as "No amount recorded".
+
+Only the **previous local calendar month** offers Edit amount. For example,
+throughout December 2026 you may correct November 2026; in January 2027 you may
+correct December 2026. This uses the obligation period, not the date the completion
+was saved. All other periods are read-only in History. The existing current-month
+Complete/Undo flow is unchanged.
+
+Edit amount starts with the actual recorded value. Change the signed amount,
+enter zero, or clear the optional field. Currency stays fixed to the recorded
+currency; for a previously blank amount, the obligation currency (or PKR) is used.
+Saving updates the report totals and details immediately without changing the
+recurring default, completion status/date, notes, or archived state. The service
+checks the allowed month again on save, including after a month rollover.
+Cancel leaves the saved amount intact; failed saves retain the input for retry.
+
 Archived obligations keep their completed history. Changing a recurring estimate
 or currency does not change previous completion amounts. Reports update after
-completion, undo, or backup restore and work offline.
+completion, undo, amount correction, or backup restore and work offline.
 
 Settings → Backup & restore includes the amounts in schema 3 JSON backups.
 Older schema 1 and 2 backups still restore. Update all devices to 0.1.7 or later before

@@ -2,7 +2,35 @@ import { db } from '@/db/db';
 import { currentOccurrence } from './scheduleService';
 import type { CompletionAmount } from '@/models/types';
 import { validateCompletionAmount } from './completionAmount';
+import { canEditHistoryAmount, historyCurrency } from './historyService';
 export const statusService = {
+  async updatePreviousMonthAmount(
+    statusId: string,
+    amount: number | undefined,
+    now = new Date(),
+  ) {
+    if (!Number.isFinite(now.getTime())) throw new Error('Invalid date.');
+    await db.transaction('rw', db.obligations, db.statuses, async () => {
+      const existing = await db.statuses.get(statusId);
+      if (!existing) throw new Error('This completion no longer exists.');
+      // Recheck at save time: a dialog may have stayed open across a month boundary.
+      if (!canEditHistoryAmount(existing, now))
+        throw new Error(
+          'Only completed obligations from the previous calendar month can be corrected.',
+        );
+      const obligation = await db.obligations.get(existing.obligationId);
+      const payment = validateCompletionAmount(
+        amount === undefined
+          ? {}
+          : { amount, currency: historyCurrency(existing, obligation) },
+      );
+      await db.statuses.put({
+        ...existing,
+        amount: payment.amount,
+        currency: payment.currency,
+      });
+    });
+  },
   async setCompleted(
     obligationId: string,
     date: Date,

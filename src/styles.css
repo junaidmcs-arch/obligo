@@ -418,6 +418,84 @@ main {
 .completion-control .field-note {
   margin-top: 4px;
 }
+.report-total-button {
+  color: var(--primary);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: normal;
+  text-align: right;
+}
+.report-detail-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.report-detail-item,
+.report-detail-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.report-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.report-detail-total {
+  border-bottom: 0;
+  border-top: 1px solid var(--border);
+}
+.history-policy {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.history-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.history-filters label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+.history-filters select {
+  width: 100%;
+  min-width: 0;
+}
+.history-month {
+  margin-bottom: 28px;
+}
+.history-month > h2 {
+  margin-bottom: 16px;
+}
+.history-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.history-card-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.history-amount {
+  font-size: 20px;
+}
 .amount-direction {
   width: fit-content;
 }

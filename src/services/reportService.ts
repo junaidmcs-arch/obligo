@@ -1,4 +1,4 @@
-import type { ObligationStatus } from '@/models/types';
+import type { Obligation, ObligationStatus } from '@/models/types';
 
 export interface CurrencyTotals {
   currency: string;
@@ -11,6 +11,61 @@ export interface MonthlyReport {
   completed: number;
   withoutAmount: number;
   totals: CurrencyTotals[];
+}
+
+export interface ReportSelection {
+  year: number;
+  month: number;
+  currency: string;
+  kind: 'expense' | 'income';
+}
+
+export interface ReportDetail {
+  id: string;
+  title: string;
+  archived: boolean;
+  amountCents: number;
+}
+
+function amountCents(status: ObligationStatus): number {
+  // Both summaries and details use integer minor units to keep totals exact.
+  return Math.round((status.amount ?? 0) * 100);
+}
+
+/** Select the recorded occurrences behind one total, including archived items. */
+export function reportDetails(
+  statuses: ObligationStatus[],
+  obligations: Obligation[],
+  selection: ReportSelection,
+): { entries: ReportDetail[]; totalCents: number } {
+  const byId = new Map(
+    obligations.map((obligation) => [obligation.id, obligation]),
+  );
+  const entries: ReportDetail[] = [];
+  let totalCents = 0;
+  for (const status of statuses) {
+    if (
+      status.status !== 'completed' ||
+      status.year !== selection.year ||
+      status.month !== selection.month ||
+      (status.currency ?? 'Unspecified') !== selection.currency
+    )
+      continue;
+    const cents = amountCents(status);
+    if (selection.kind === 'expense' ? cents >= 0 : cents <= 0) continue;
+    const obligation = byId.get(status.obligationId);
+    entries.push({
+      id: status.id,
+      title: obligation?.title ?? 'Unavailable obligation',
+      archived: obligation?.isActive === false,
+      amountCents: cents,
+    });
+    totalCents += Math.abs(cents);
+  }
+  entries.sort(
+    (a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id),
+  );
+  return { entries, totalCents };
 }
 
 /** Reports follow the obligation period, including early completions and archives. */
@@ -41,8 +96,7 @@ export function monthlyReports(statuses: ObligationStatus[]): MonthlyReport[] {
       total = { currency, expenseCents: 0, incomeCents: 0 };
       report.totals.push(total);
     }
-    // Sum integer minor units so decimals such as 0.1 + 0.2 remain exact.
-    const cents = Math.round(status.amount * 100);
+    const cents = amountCents(status);
     if (cents < 0) total.expenseCents -= cents;
     if (cents > 0) total.incomeCents += cents;
   }

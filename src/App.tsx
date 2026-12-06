@@ -9,6 +9,7 @@ import { ObligationsPage } from '@/features/obligations/ObligationsPage';
 import { ObligationForm } from '@/features/obligations/ObligationForm';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
+import { HistoryPage } from '@/features/history/HistoryPage';
 import { Modal } from '@/components/common/Modal';
 import { Button } from '@/components/ui/button';
 function currentPage(): Page {
@@ -16,7 +17,8 @@ function currentPage(): Page {
   return page === 'obligations' ||
     page === 'categories' ||
     page === 'settings' ||
-    page === 'reports'
+    page === 'reports' ||
+    page === 'history'
     ? page
     : 'dashboard';
 }
@@ -59,7 +61,13 @@ export default function App() {
             <ObligationsPage {...data} onAdd={add} onEdit={setEditing} />
           )}{' '}
           {page === 'categories' && <CategoriesPage {...data} />}{' '}
-          {page === 'reports' && <ReportsPage statuses={data.statuses} />}
+          {page === 'reports' && (
+            <ReportsPage
+              statuses={data.statuses}
+              obligations={data.obligations}
+            />
+          )}
+          {page === 'history' && <HistoryPage {...data} />}
           {page === 'settings' && (
             <SettingsPage settings={data.settings} />
           )}{' '}
